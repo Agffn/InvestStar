@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { AlertCircle, Loader2 } from 'lucide-react'
 
 interface Props {
@@ -37,7 +38,7 @@ export default function AnalysisDisplay({ text, isStreaming, error }: Props) {
   return (
     <div className="animate-fadeIn">
       <div className="analysis-content">
-        <ReactMarkdown>{text}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>{text}</ReactMarkdown>
         {isStreaming && (
           <span className="inline-block w-0.5 h-5 bg-emerald-500 animate-blink ml-0.5 align-text-bottom" />
         )}
